@@ -1,6 +1,0 @@
-.DS_STORE
-.vscode/
-__pycache__/
-*.pyc
-outputs/
-inference_outputs/
