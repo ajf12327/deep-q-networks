@@ -1,0 +1,38 @@
+EPISODES: 1000
+LEARNING_RATE: !!float 1e-3
+GAMMA: 0.99
+TAU: 0.005
+
+BUFFER_CAPACITY: 100_000
+BATCH_SIZE: 64
+
+ALGORITHM: rainbow
+USE_DOUBLE_DQN: true
+
+REPLAY_TYPE: prioritized
+N_STEP: 3
+NOISY_NETS: true
+NOISY_STD_INIT: 0.5
+
+EPSILON: 0.0
+EPSILON_DECAY: 1.0
+EPSILON_MIN: 0.0
+
+NUM_ATOMS: 51
+V_MIN: -300.0
+V_MAX: 300.0
+
+PER_ALPHA: 0.6
+PER_BETA: 0.4
+PER_BETA_INCREMENT: !!float 1e-3
+
+reward_structure:
+  name: 'default'
+
+#environment:
+#  enable_wind: true
+
+execution:
+  policy_net_checkpoint_intervals: 100
+
+# python train.py --config_file configs/rainbow_config.yaml --run_name "Rainbow no wind"

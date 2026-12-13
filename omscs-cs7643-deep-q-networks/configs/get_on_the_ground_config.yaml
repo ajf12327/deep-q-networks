@@ -1,0 +1,23 @@
+EPISODES: 1000
+LEARNING_RATE: !!float 1e-4
+TAU: 0.005
+GAMMA: 0.99
+EPSILON: 1.0
+EPSILON_DECAY: 0.995
+EPSILON_MIN: 0.01
+BUFFER_CAPACITY: 100000
+BATCH_SIZE: 64
+TARGET_UPDATE: 10 # update target network every N episodes
+
+
+REPLAY_TYPE: standard # options: standard, prioritized
+PER_ALPHA: 0.6
+PER_BETA: 0.4
+PER_BETA_INCREMENT: !!float 1e-3
+
+
+reward_structure:
+  name: 'GetOnTheGround'
+  constant_time_penalty: 1
+execution:
+  policy_net_checkpoint_intervals: 50 #number of episodes before saving to output_directory next copy of model

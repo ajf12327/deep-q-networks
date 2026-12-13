@@ -1,0 +1,35 @@
+EPISODES: 1000
+LEARNING_RATE: !!float 1e-3
+GAMMA: 0.99
+TAU: 0.005
+
+BUFFER_CAPACITY: 100_000
+BATCH_SIZE: 64
+
+ALGORITHM: dqn # choose: dqn or dueling
+USE_DOUBLE_DQN: false
+REPLAY_TYPE: standard # options: standard, prioritized
+N_STEP: 3
+NOISY_NETS: false
+EPSILON: 1.0 
+EPSILON_DECAY: 0.995
+EPSILON_MIN: 0.01
+
+
+
+NOISY_STD_INIT: 0.5
+NUM_ATOMS: 51
+V_MIN: -300.0
+V_MAX: 300.0
+
+PER_ALPHA: 0.6
+PER_BETA: 0.4
+PER_BETA_INCREMENT: !!float 1e-3
+
+environment:
+  enable_wind: true # turn to false for no wind
+
+reward_structure:
+  name: 'default'
+execution:
+  policy_net_checkpoint_intervals: 50 #number of episodes before saving to output_directory next copy of model

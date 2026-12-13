@@ -1,0 +1,14 @@
+EPISODES: 1000
+LEARNING_RATE: !!float 1e-4
+GAMMA: 0.99
+EPSILON: 1.0
+EPSILON_DECAY: 0.995
+EPSILON_MIN: 0.01
+BUFFER_CAPACITY: 100000
+BATCH_SIZE: 64
+TARGET_UPDATE: 10 # update target network every N episodes
+reward_structure:
+  name: 'SimpleBeEfficient'
+  fuel_multiplier: 10
+execution:
+  policy_net_checkpoint_intervals: 50 #number of episodes before saving to output_directory next copy of model
